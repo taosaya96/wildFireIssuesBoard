@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-No changes awaiting release.
+- **Su Luo’s armor reflections**　Fixed washed-out shoulder plates and rivets in Portrait.cmd. The standalone preview now uses the original metal masks and the practice arena’s HDR cubemap. Verified in the native client. The preview reports when it uses approximate lighting. Practice.cmd stays unchanged. [`37d8e57`](https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/37d8e571f339bfef14128be5237c5d49c2ccd79f)
 
 ## v0.1.0 · Local preview · 2026-12-27
 

@@ -4,7 +4,7 @@
 
 ## 未发布
 
-暂无待发布的变更。
+- **苏洛肩甲反射**　修正 Portrait.cmd 近景中肩甲、护片和铆钉发白的问题。按原始金属遮罩读取练习场的 HDR 环境贴图，独立预览已实测。缺少原版贴图时会明确提示近似光照。常规 Practice.cmd 保持原样。 [`37d8e57`](https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/37d8e571f339bfef14128be5237c5d49c2ccd79f)
 
 ## v0.1.0 · 本地预览 · 2026-12-27
 

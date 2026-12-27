@@ -32,6 +32,13 @@
 <p><a href="media/portrait.png"><img src="media/portrait.png" alt="Su Luo in the practice arena" /></a></p>
 <p>Press <strong>P</strong> for the close-up and <strong>R</strong> to reset to the wide view. Move with WASD and Q / E, use the arrow keys to turn and press Esc to close. The regular <code>Practice.cmd</code> remains available.</p>
 <p>The camera and skin materials load from a temporary overlay. The existing model, idle animation, diffuse textures, two-channel normal maps and four material masks come from your local project. The shader reconstructs the missing normal component, falls back to the mesh normal for invalid samples and uses the original gloss, metalness and occlusion channels. Fill and rim lighting are tuned for this preview. Exact visual parity with the original X9 renderer remains unverified.</p>
+<h2>Shoulder armor and reflections</h2>
+<p>Su Luo's main pauldron has its own material. The opposite plate and rivets share the body texture with the outfit. The original mask controls gloss in red, metal coverage in green and ambient occlusion in blue. Skin and fabric keep their existing lighting.</p>
+<p>The arena selects <code>objects/cubemap/cubemap_hdr/room_church.dds</code> via <code>Misc/char_env_map</code> in <code>spaceparam.settings</code>. On first use the preview reads just this HDR cubemap from a local loose file or the original <code>objects.bag</code>. It verifies the file before caching it in <code>.WildFire.Setup/portrait/</code> in the source checkout. The running client reads loose files only. The restored project inputs stay unchanged.</p>
+<pre><code class="language-powershell">.\Portrait.cmd --root &quot;D:\WildFire\client\res&quot; --check
+</code></pre>
+<p>Omit <code>--root</code> with the default layout. Import from an archive requires the installed <code>lzokay</code> module or the kit's verified offline wheel. Look for <code>Verified shoulder reflection with the original HDR environment.</code> to confirm a native read. Without an explicit root or a usable source, <code>approximate sky</code> indicates a fallback. An invalid explicit path or a failed texture check stops the preview.</p>
+<h2>Capture check</h2>
 <p>Run <code>.\Portrait.cmd --check</code> for a hidden native check. For a custom location, add <code>--project &quot;D:\Projects\WildFire.Project&quot;</code>. The client saves the PNG and <code>portrait.json</code> under the project's <code>logs</code> directory. The idle animation may vary between captures. Keep logs private. The tool stops if a required baseline input has changed.</p>
 
 </main>

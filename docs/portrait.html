@@ -36,6 +36,12 @@
 <li>原版角色的模型、待机动作和贴图来自本机恢复工程。临时目录只覆盖角色材质和查看相机。退出时删除临时目录，原来的 <code>Practice.cmd</code> 不受影响。</li>
 <li>新着色器从双通道法线贴图重建第三个分量。方向无效时使用模型本身的法线，避免脸颊明暗断开。身体、头发、脸部和护甲分别读取原有遮罩的光泽、金属度和环境遮蔽信息。补光和边缘光为本工程调校，还未逐像素对齐原版 X9 渲染。</li>
 </ul>
+<h2>肩甲与金属反射</h2>
+<p>苏洛的主肩甲使用独立材质，另一侧护片和铆钉与衣服共用身体贴图。近景模式按原始遮罩的绿色通道区分金属，用红色通道控制反射的清晰度，蓝色通道控制环境遮蔽。皮肤与布料保留原来的光照。</p>
+<p>练习场的 <code>spaceparam.settings</code> 将 <code>Misc/char_env_map</code> 指向 <code>objects/cubemap/cubemap_hdr/room_church.dds</code>。首次启动会从本机的松散文件或原版 <code>objects.bag</code> 读取这一张 HDR 环境贴图，校验后缓存在源码仓库的 <code>.WildFire.Setup/portrait/</code>。后续启动直接读取缓存。游戏运行时不挂载 BAG，恢复工程的原文件保持不变。</p>
+<pre><code class="language-powershell">.\Portrait.cmd --root &quot;D:\WildFire\client\res&quot; --check
+</code></pre>
+<p>按首页默认布局存放原版资源时可省略 <code>--root</code>。从包中读取时使用本机的 <code>lzokay</code> 或配套恢复包中通过校验的离线依赖。日志出现 <code>Verified shoulder reflection with the original HDR environment.</code> 表示本次实机读取了原版贴图。未指定路径且没有可用输入时会提示 <code>approximate sky</code>，此时仅提供近似反射。显式指定的输入缺失或贴图校验失败时停止。</p>
 <h2>截图复核</h2>
 <pre><code class="language-powershell">.\Portrait.cmd --check
 .\Portrait.cmd --project &quot;D:\Projects\WildFire.Project&quot; --check
