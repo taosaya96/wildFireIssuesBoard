@@ -4,7 +4,16 @@
 
 ## 未发布
 
+暂无待发布的变更。
+
+## v0.1.1 · 本地预览 · 2026-12-27
+
+修正苏洛近景中肩甲发白的问题，公开 76 个资源包的路径索引，新增 62,729 条路径映射。 [查看此版本源码](https://github.com/taosaya96/NetEase_WildFire_ReBuild/tree/v0.1.1)
+
+- **全包资源路径索引**　公开 76 个包的 144,809 条索引记录。本轮新增 62,729 条路径，仍有 3,411 条未定位。列出 27 个地图包缺少的 323 个外部引用路径。本次仅做静态核对，预览恢复包保持原样。 [`386aaa7`](https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/386aaa79f371f59f234f87136c663f8e02aff017)
 - **苏洛肩甲反射**　修正 Portrait.cmd 近景中肩甲、护片和铆钉发白的问题。按原始金属遮罩读取练习场的 HDR 环境贴图，独立预览已实测。缺少原版贴图时会明确提示近似光照。常规 Practice.cmd 保持原样。 [`37d8e57`](https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/37d8e571f339bfef14128be5237c5d49c2ccd79f)
+
+> **待验收**　仍有 3,411 条记录没有路径，地图还缺 323 个外部引用路径。全地图加载、独立工程的完整战斗和 WorldEditor 保存后重开场景仍待验证。
 
 ## v0.1.0 · 本地预览 · 2026-12-27
 

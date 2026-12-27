@@ -32,7 +32,7 @@
 </div></header>
 <!-- release:start -->
 <aside class="release-strip" aria-label="当前版本">
-<div class="wrap"><strong>v0.1.0 · 本地预览</strong><p>改善苏洛面部光照，补充资源与战斗验收记录，列出 11 项 X9 工具链的还原进度。</p>
+<div class="wrap"><strong>v0.1.1 · 本地预览</strong><p>修正苏洛近景中肩甲发白的问题，公开 76 个资源包的路径索引，新增 62,729 条路径映射。</p>
 <a href="docs/changelog.html">更新日志 <span aria-hidden="true">→</span></a></div>
 </aside>
 <!-- release:end -->
@@ -85,7 +85,7 @@
 <div class="row"><h2>验收范围</h2><a class="textlink" href="docs/verification.html">查看验收记录 ↗</a></div>
 <div class="scope-line pass"><b>已验证</b><h3>独立工程预览</h3><p>登录界面、场景和角色加载、相机移动与复位。两个预览入口都从本地目录读取文件。</p></div>
 <div class="scope-line"><b>待验收</b><h3>完整战斗玩法</h3><p>原版隔离测试记录了 AI 伤害、装备购买和 15 次正伤害。独立工程目前仅提供预览。</p></div>
-<div class="scope-line"><b>待验收</b><h3>资源完整性</h3><p>当前预览基线已验证。另有 122,838 条原始记录未获得可信路径。</p></div>
+<div class="scope-line"><b>待验收</b><h3>资源完整性</h3><p>原包索引已定位 141,398 条记录，仍有 3,411 条无路径。地图还缺 323 个外部引用路径。</p></div>
 <div class="scope-line"><b>待验收</b><h3>WorldEditor 保存兼容性</h3><p>场景保存和重开尚未验证，请勿直接回写原始资源。</p></div>
 </section>
 <section class="wrap block chain" id="toolchain">
@@ -95,7 +95,7 @@
 <details><summary>当前材料不足，无法复现原版流程 (3)</summary>
 <div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/VERIFICATION.md">X9 客户端构建</a></h3><p>已用 BigWorld 14.4.1 构建本地客户端。 缺少与发行版 <code>wf.exe</code> 对应的网易 X9 C++ 分支，无法按原工程配置重新构建。</p></div>
 <div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/recover_scripts.py">X9 脚本编译与发布</a></h3><p>恢复的脚本可用标准 CPython 2.7 编译。 缺少原版 <code>.o</code> 生成流程。110 个模块的顶层字节码长度不同，仍需核对行为。</p></div>
-<div class="chain-row"><h3><a href="docs/verification.html">BAG 资源发布与索引</a></h3><p>已核对 76 个包的 144,809 条记录。 缺少完整路径表及原发布流程。122,838 条记录无可信路径。3 条校验失败的记录已原样保留，其中 1 条也缺路径。</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/v0.1.1/docs/resource-index/README.md">BAG 资源发布与索引</a></h3><p>已核对 76 个包的 144,809 条记录，本轮新增 62,729 条路径。3 条损坏记录已定位并原样保留。原发布流程仍待还原。</p></div>
 </details>
 <details><summary>已有部分适配，仍待还原或验收 (8)</summary>
 <div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/README.md">资源编译流水线</a></h3><p>已有 BigWorld 版 WorldEditor 可执行文件。 当前工具目录缺少 <code>jit_compiler.exe</code>，编辑器启动资源编译子进程失败。需补齐匹配的编译器与转换规则。</p></div>

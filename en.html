@@ -32,7 +32,7 @@
 </div></header>
 <!-- release:start -->
 <aside class="release-strip" aria-label="Current version">
-<div class="wrap"><strong>v0.1.0 · Local preview</strong><p>Improved Su Luo’s facial lighting, added asset and combat test results, and tracked 11 X9 toolchain areas.</p>
+<div class="wrap"><strong>v0.1.1 · Local preview</strong><p>Fixed washed-out armor in Su Luo’s close-up and published the path index for 76 archives with 62,729 new mappings.</p>
 <a href="docs/changelog.en.html">Changelog <span aria-hidden="true">→</span></a></div>
 </aside>
 <!-- release:end -->
@@ -85,7 +85,7 @@
 <div class="row"><h2>Validation</h2><a class="textlink" href="docs/verification.en.html">Read the results ↗</a></div>
 <div class="scope-line pass"><b>Verified</b><h3>Standalone preview</h3><p>Login layout, scene and character loading, camera movement and reset. Both previews read files directly.</p></div>
 <div class="scope-line"><b>Open</b><h3>Full combat</h3><p>The original client recorded AI damage, purchases and 15 positive hits. The standalone project offers a preview only.</p></div>
-<div class="scope-line"><b>Open</b><h3>Asset coverage</h3><p>The preview matches its baseline. A separate archive audit found 122,838 records with no verified paths.</p></div>
+<div class="scope-line"><b>Open</b><h3>Asset coverage</h3><p>141,398 records have paths and 3,411 remain unmapped. Maps still lack 323 external paths.</p></div>
 <div class="scope-line"><b>Open</b><h3>WorldEditor saves</h3><p>Saving and reopening scenes remain unverified. Keep original assets read-only.</p></div>
 </section>
 <section class="wrap block chain" id="toolchain">
@@ -95,7 +95,7 @@
 <details><summary>Original workflows blocked by missing inputs (3)</summary>
 <div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/VERIFICATION.md">X9 client build</a></h3><p>The local client builds on BigWorld 14.4.1. The NetEase X9 C++ branch matching the shipped <code>wf.exe</code> is missing, so the original build cannot be reproduced.</p></div>
 <div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/recover_scripts.py">X9 script compiler</a></h3><p>Recovered scripts compile with standard CPython 2.7. The original <code>.o</code> build process is unavailable. Top-level bytecode lengths differ in 110 modules. Their behavior needs comparison.</p></div>
-<div class="chain-row"><h3><a href="docs/verification.en.html">BAG publishing and indexing</a></h3><p>We checked 144,809 records across 76 archives. The full path index and release process are missing. 122,838 records lack verified paths. Three records failed checksum validation and were preserved raw, including one with an unknown path.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/v0.1.1/docs/resource-index/README.en.md">BAG publishing and indexing</a></h3><p>Checked 144,809 records in 76 archives and added 62,729 mappings. Three damaged records now have paths and remain preserved raw. The original release process is still missing.</p></div>
 </details>
 <details><summary>Partial implementations and open checks (8)</summary>
 <div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/README.md">Asset compilation</a></h3><p>A BigWorld WorldEditor executable is available. The editor failed to start the asset compiler. This build lacks <code>jit_compiler.exe</code> and needs matching conversion rules.</p></div>

@@ -37,44 +37,56 @@
 <li>运行时未接入完整战斗流程。WorldEditor 保存并重开场景尚未验证。</li>
 </ul>
 <h2>原版资源覆盖</h2>
-<p>另外从头核对了 76 个原始 BAG 文件的 SHA-256，以及此前导出的 144,809 条记录对应文件的大小和摘要。与已有清单的差异为 0。此核对只说明文件与保存时一致。</p>
+<p><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/v0.1.1/docs/resource-index/README.md">本轮资源索引</a>覆盖 76 个原包、144,809 条记录。按所属包与键核对后新增 62,729 条映射，部分名称由引用和命名规则推定。3 条损坏记录均已定位，原始记录仍单独保留。</p>
 <div class="table-box"><table>
 <thead>
 <tr>
-<th>已有导出的去向</th>
-<th style="text-align:right">已确认路径</th>
-<th style="text-align:right">未确认路径</th>
+<th>去向</th>
+<th style="text-align:right">已有路径</th>
+<th style="text-align:right">无路径</th>
 <th style="text-align:right">合计</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>命名松散资源</td>
-<td style="text-align:right">21,969</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">21,969</td>
+<td>非空文件</td>
+<td style="text-align:right">134,988</td>
+<td style="text-align:right">3,178</td>
+<td style="text-align:right">138,166</td>
 </tr>
 <tr>
-<td>以编号保留的内容</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">122,837</td>
-<td style="text-align:right">122,837</td>
+<td>目录索引</td>
+<td style="text-align:right">6,327</td>
+<td style="text-align:right">154</td>
+<td style="text-align:right">6,481</td>
 </tr>
 <tr>
-<td>校验失败后保留的原始记录</td>
-<td style="text-align:right">2</td>
-<td style="text-align:right">1</td>
+<td>校验信息</td>
+<td style="text-align:right">76</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">76</td>
+</tr>
+<tr>
+<td>空文件和零键空记录</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">79</td>
+<td style="text-align:right">83</td>
+</tr>
+<tr>
+<td>损坏记录</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
 <td style="text-align:right">3</td>
 </tr>
 <tr>
 <td>合计</td>
-<td style="text-align:right">21,971</td>
-<td style="text-align:right">122,838</td>
+<td style="text-align:right">141,398</td>
+<td style="text-align:right">3,411</td>
 <td style="text-align:right">144,809</td>
 </tr>
 </tbody>
 </table></div>
-<p>未确认路径中含 76 条零键空记录。<code>gui/gamma/common/bg/tips_bg.wap</code> 与缺失的 <code>gui/gamma/system/battle/multikill/tips_bg.wap</code> 只有文件名相同，未拿前者替代后者。独立工程的文件数还包括本地适配和生成的文件，不能与全包索引条数相减来推算丢失文件数。</p>
+<p>复核了原始 BAG、基线内容和新增映射的文件摘要。27 个地图包内的 1,945 条非零键记录均已定位，仍有 323 个外部路径缺失。分包索引和独立预览的构建基线分开统计，静态检查没有验证完整运行效果。</p>
 <h2>战斗验收</h2>
 <p>两次实测都使用原版客户端的隔离副本、独立本地服务和测试存档。退出后已还原五项配置，原账号库摘要保持不变。以下结果只适用于这套环境。</p>
 <ul>

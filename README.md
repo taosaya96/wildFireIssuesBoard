@@ -1,9 +1,9 @@
 # WildFire Rebuild · 无尽战区项目网站
 
 <!-- release:start -->
-**当前版本 `v0.1.0` · 本地预览 · 2026-12-27**　·　**[更新日志](CHANGELOG.md)**　·　[版本维护规则](CHANGELOG.md#版本维护规则)
+**当前版本 `v0.1.1` · 本地预览 · 2026-12-27**　·　**[更新日志](CHANGELOG.md)**　·　[版本维护规则](CHANGELOG.md#版本维护规则)
 
-改善苏洛面部光照，补充资源与战斗验收记录，列出 11 项 X9 工具链的还原进度。
+修正苏洛近景中肩甲发白的问题，公开 76 个资源包的路径索引，新增 62,729 条路径映射。
 <!-- release:end -->
 
 [中文首页](https://taosaya96.github.io/wildFireIssuesBoard/)　·　[English](https://taosaya96.github.io/wildFireIssuesBoard/en.html)　·　[客户端源码](https://github.com/taosaya96/NetEase_WildFire_ReBuild)　·　[问题看板](issues_board.md)
