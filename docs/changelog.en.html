@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog · WildFire Rebuild</title>
+<link rel="canonical" href="https://taosaya96.github.io/wildFireIssuesBoard/docs/changelog.en.html">
+<link rel="alternate" hreflang="zh-CN" href="changelog.html">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="releases.css">
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="../en.html"><img src="mark.svg" alt="" width="42" height="29"> WILDFIRE <span>REBUILD</span></a>
+<a class="manual lang" href="changelog.html" hreflang="zh-CN">简体中文 ⇄</a>
+</div></header>
+<main class="wrap release-log">
+<div class="release-nav"><a href="../en.html">← Project home</a><a href="#policy">Version policy ↓</a></div>
+<h1>Changelog</h1>
+<section id="v0.1.0">
+<div class="release-title"><h2><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/tree/v0.1.0" title="Browse source">v0.1.0</a></h2><strong>Local preview</strong><time datetime="2026-12-27">2026-12-27</time></div>
+<p class="release-summary">Improved Su Luo’s facial lighting, added asset and combat test results, and tracked 11 X9 toolchain areas.</p>
+<ul class="change-list">
+<li><div><h3>Local project and setup</h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/85f69dde9e37c796b729d845f47dd9bbff293bd2">85f69dd ↗</a></div><p>Published the recovery tools, source snapshot and bilingual setup guide. Supply the original assets and matching private kit to check the environment, fetch missing runtime dependencies and build a Windows project. Both the login and arena previews read loose files without mounting BAG archives.</p></li>
+<li><div><h3>Asset checks</h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/a96bed8bc2679a3c86044245daba00887cfa5f4f">a96bed8 ↗</a></div><p>Added a read-only export checker. Verified 50,063 project files, including 50,051 loose assets. A separate audit covered 144,809 records from 76 original BAG archives. Original paths remain unknown for 122,838 records. The raw bytes of three records that failed validation were preserved.</p></li>
+<li><div><h3>Practice test coverage</h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/a96bed8bc2679a3c86044245daba00887cfa5f4f">a96bed8 ↗</a></div><p>Added a practice log checker. In the second session using an isolated copy of the original client, 15 positive damage events matched the client’s running total of 1,409. The client reported those values. Full combat is still pending in the standalone project.</p></li>
+<li><div><h3>Su Luo close-up</h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/0fd4990e6d9b73461df2f07d272fc1e53f6cf453">0fd4990 ↗</a></div><p>Added Portrait.cmd, corrected facial normals and lighting, and refreshed both homepage screenshots. Press P for the close-up or R for the wide view. Temporary materials and camera settings are removed on exit. The regular practice shortcut remains available.</p></li>
+<li><div><h3>NetEase X9 toolchain status</h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/commit/a65afd0918ced794edc5734f42c4fd61828034d5">a65afd0 ↗</a></div><p>Documented current capabilities, missing inputs and outstanding checks across 11 areas, including scripts, scenes, characters, animation, effects and UI.</p></li>
+<li><div><h3>Bilingual project site</h3><a href="https://github.com/taosaya96/wildFireIssuesBoard/commit/8f22c3a9b88f5b43af5c4152d75279629affe7a8">8f22c3a ↗</a></div><p>Published the overview, setup guide and validation notes on GitHub Pages with language switching and a mobile layout. Preserved the original theme and issue board.</p></li>
+</ul>
+<p class="release-pending"><strong>Outstanding checks</strong>　Full combat in the standalone project, recovery of the remaining assets and reopening scenes saved by WorldEditor still need verification.</p></section>
+<section id="policy"><h2>Version policy</h2><ol>
+<li>Log merged, user-visible changes under Unreleased in both languages with the relevant commit. Keep plans and outstanding checks separate.</li>
+<li>Use MAJOR.MINOR.PATCH. Increase the major number for breaking changes, minor for compatible features and patch for compatible fixes. Copy edits do not require a release.</li>
+<li>Record the date, summary, test environment and limitations for each release. Distinguish file audits, standalone tests and original-client tests. Mark unverified features as pending.</li>
+<li>List releases newest first. Sync VERSION, both changelogs, the repository homepages and the site. After checks pass, tag the source repository with vX.Y.Z. Keep published tags fixed and record corrections separately.</li>
+</ol><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/CONTRIBUTING.md#release-workflow">Maintainer guide ↗</a></section>
+<div class="release-nav"><a href="../en.html">← Project home</a><a href="#top">Top ↑</a></div>
+</main>
+</body>
+</html>
