@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Validation notes · WildFire Rebuild</title>
+<meta property="og:title" content="Validation notes · WildFire Rebuild">
+<link rel="canonical" href="https://taosaya96.github.io/wildFireIssuesBoard/docs/verification.en.html">
+<meta name="description" content="Explore the WildFire Windows project, native arena and character previews, setup steps and X9 toolchain status.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/verification.en.html">
+<meta property="og:site_name" content="WildFire Rebuild">
+<meta property="og:locale" content="en_US">
+<meta property="og:description" content="Explore the WildFire Windows project, native arena and character previews, setup steps and X9 toolchain status.">
+<meta property="og:image" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/media/portrait.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="alternate" hreflang="zh-CN" href="verification.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="../en.html"><img src="mark.svg" alt="" width="42" height="29"> WILDFIRE <span>REBUILD</span></a>
+<a class="manual lang" href="verification.html" lang="zh-CN" hreflang="zh-CN">简体中文 ⇄</a>
+</div></header>
+<main class="wrap document">
+<a class="textlink" href="../en.html">← Back to home</a>
+<h1>Validation notes</h1>
+<p>The standalone preview, an isolated original client and local server protocol tests were checked separately on Windows x64 on 27 December 2026.</p>
+<ul>
+<li><strong>Standalone project.</strong> All 50,063 baseline files matched their recorded sizes and SHA-256 digests. The project includes 50,051 loose resources. Both launch reports show <code>passed=true</code>, <code>loose=true</code> and <code>mountedBag=false</code>. The repeat arena preview recorded 60 imports, three ray hits, verified actor and camera checks and exit code 0.</li>
+<li><strong>Original assets.</strong> All 76 archive digests and 144,809 exported records matched the existing manifests. Of the 21,971 records with known paths, 21,969 were exported by name. Another 122,838 records lack verified paths, including 76 empty zero-key entries. Three damaged records remain in raw form, two with known paths. The counts include records outside the standalone preview. A file with the same name in a different directory was not substituted for the missing multikill panel background.</li>
+<li><strong>First original-client run.</strong> The HUD and opponent were visible. The server logged a mouse attack request and 12 AI hits that reduced player HP. Two purchases via F2 raised maximum HP from 1,213 to 1,433 and then 1,763.</li>
+<li><strong>Second original-client run.</strong> Of 16 requests, the server labeled one Q, two E, two R and four left clicks. Seven were unclassified. These requests do not identify the operator. The player lost HP to six AI hits.</li>
+<li><strong>Damage comparison.</strong> Each of the 16 applied events matched the target's HP change for that event. One dealt zero damage. All 15 positive amounts and running totals matched the client counter in order, totaling <strong>1,409 damage</strong>. The server used client-reported damage. This does not validate independent damage calculation. The final counter was verified in the logs only. Five configuration items were restored and the original account database digest remained unchanged.</li>
+<li><strong>Original project regression.</strong> After supplying the missing local manifests and a separate test database, <code>python -B -u autodev/run_checks.py</code> passed 109/109 checks. The bare <code>--cellcombat</code> probe returned <code>PARTIAL</code>. The suite checked 12 dispatch conditions together with acknowledgements from <code>--source-actions</code>.</li>
+<li><strong>Protocol fixtures.</strong> All 1,016 practice tests and 18 combat probe assertions passed. The evolution check passed 12 assertions. A separate action test confirmed defense changing from 37 to 77 and back to 37, with purchase and refund acknowledgements. The <code>--hit</code> and <code>--talent</code> probes returned 0 with <code>seen=[]</code>. The <code>--full</code> and <code>--equip-hit</code> diagnostics returned <code>PRACTICE PARTIAL</code> with exit code 1. Neither basic success nor a protocol fixture establishes full native gameplay.</li>
+<li><strong>Open work.</strong> Equipment reversal, talent and buff effects, state cleanup after resets and character changes, and continued combat still require an end-to-end run. Asset recovery and WorldEditor save and reload compatibility remain open.</li>
+</ul>
+<h2>Reproduce locally</h2>
+<p>These read-only commands need Python 3.11 or newer and local evidence outside the repository. Replace the sample directories with your own. Keep logs and account data private.</p>
+<pre><code class="language-powershell">python -B tools/check_exports.py &quot;..\client\res&quot; &quot;..\worldeditor&quot;
+python -B tools/check_practice.py &quot;..\practice-run&quot;
+</code></pre>
+<ul>
+<li><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/tools/check_exports.py">check_exports.py</a> Compare the original archives and existing exports against their local manifests. This cannot restore missing names.</li>
+<li><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/tools/check_practice.py">check_practice.py</a> Compare one continuous run for a single attacker and target. For an appended client log, supply the previous file with <code>--client-before</code>. The tool requires an exact prefix match.</li>
+</ul>
+
+</main>
+<footer><div class="other-links"><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild">Source code ↗</a><a href="../classic.html">Original artwork page ↗</a><a href="https://github.com/taosaya96/wildFireIssuesBoard/blob/main/issues_board.md">Issue board ↗</a></div></footer>
+</body>
+</html>

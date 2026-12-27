@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Su Luo close-up · WildFire Rebuild</title>
+<meta property="og:title" content="Su Luo close-up · WildFire Rebuild">
+<link rel="canonical" href="https://taosaya96.github.io/wildFireIssuesBoard/docs/portrait.en.html">
+<meta name="description" content="Explore the WildFire Windows project, native arena and character previews, setup steps and X9 toolchain status.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/portrait.en.html">
+<meta property="og:site_name" content="WildFire Rebuild">
+<meta property="og:locale" content="en_US">
+<meta property="og:description" content="Explore the WildFire Windows project, native arena and character previews, setup steps and X9 toolchain status.">
+<meta property="og:image" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/media/portrait.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="alternate" hreflang="zh-CN" href="portrait.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="../en.html"><img src="mark.svg" alt="" width="42" height="29"> WILDFIRE <span>REBUILD</span></a>
+<a class="manual lang" href="portrait.html" lang="zh-CN" hreflang="zh-CN">简体中文 ⇄</a>
+</div></header>
+<main class="wrap document">
+<a class="textlink" href="../en.html">← Back to home</a>
+<h1>Su Luo close-up</h1>
+<p><a href="media/portrait.png"><img src="media/portrait.png" alt="Su Luo in the practice arena" /></a></p>
+<p>Press <strong>P</strong> for the close-up and <strong>R</strong> to reset to the wide view. Move with WASD and Q / E, use the arrow keys to turn and press Esc to close. The regular <code>Practice.cmd</code> remains available.</p>
+<p>The camera and skin materials load from a temporary overlay. The existing model, idle animation, diffuse textures, two-channel normal maps and four material masks come from your local project. The shader reconstructs the missing normal component, falls back to the mesh normal for invalid samples and uses the original gloss, metalness and occlusion channels. Fill and rim lighting are tuned for this preview. Exact visual parity with the original X9 renderer remains unverified.</p>
+<p>Run <code>.\Portrait.cmd --check</code> for a hidden native check. For a custom location, add <code>--project &quot;D:\Projects\WildFire.Project&quot;</code>. The client saves the PNG and <code>portrait.json</code> under the project's <code>logs</code> directory. The idle animation may vary between captures. Keep logs private. The tool stops if a required baseline input has changed.</p>
+
+</main>
+<footer><div class="other-links"><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild">Source code ↗</a><a href="../classic.html">Original artwork page ↗</a><a href="https://github.com/taosaya96/wildFireIssuesBoard/blob/main/issues_board.md">Issue board ↗</a></div></footer>
+</body>
+</html>

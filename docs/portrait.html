@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>苏洛近景 · WildFire Rebuild</title>
+<meta property="og:title" content="苏洛近景 · WildFire Rebuild">
+<link rel="canonical" href="https://taosaya96.github.io/wildFireIssuesBoard/docs/portrait.html">
+<meta name="description" content="无尽战区本地工程重建。查看登录界面和练习场实机画面、部署方法、验收记录及网易 X9 工具链还原进度。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/portrait.html">
+<meta property="og:site_name" content="WildFire Rebuild">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:description" content="无尽战区本地工程重建。查看登录界面和练习场实机画面、部署方法、验收记录及网易 X9 工具链还原进度。">
+<meta property="og:image" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/media/portrait.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="alternate" hreflang="en" href="portrait.en.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="mark.svg" alt="" width="42" height="29"> WILDFIRE <span>REBUILD</span></a>
+<a class="manual lang" href="portrait.en.html" lang="en" hreflang="en">English ⇄</a>
+</div></header>
+<main class="wrap document">
+<a class="textlink" href="../index.html">← 回到项目首页</a>
+<h1>苏洛近景</h1>
+<p><a href="media/portrait.png"><img src="media/portrait.png" alt="练习场内的苏洛，原生实拍" /></a></p>
+<p><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/Portrait.cmd">Portrait.cmd</a> 是独立工程的可选入口。先按首页步骤恢复 <code>WildFire.Project</code>，退出其他客户端，再在仓库根目录双击运行。需要 Windows、Python 3.11 或更高版本，以及与 Python 位数相同的系统 DirectX 9 运行库 <code>D3DX9_43.dll</code>。此入口无需重新构建引擎或打包 BAG。</p>
+<ul>
+<li>按 <strong>P</strong> 回到人物近景，按 <strong>R</strong> 恢复练习场全景。WASD 平移，Q / E 升降，方向键转向，Esc 退出。</li>
+<li>原版角色的模型、待机动作和贴图来自本机恢复工程。临时目录只覆盖角色材质和查看相机。退出时删除临时目录，原来的 <code>Practice.cmd</code> 不受影响。</li>
+<li>新着色器从双通道法线贴图重建第三个分量。方向无效时使用模型本身的法线，避免脸颊明暗断开。身体、头发、脸部和护甲分别读取原有遮罩的光泽、金属度和环境遮蔽信息。补光和边缘光为本工程调校，还未逐像素对齐原版 X9 渲染。</li>
+</ul>
+<h2>截图复核</h2>
+<pre><code class="language-powershell">.\Portrait.cmd --check
+.\Portrait.cmd --project &quot;D:\Projects\WildFire.Project&quot; --check
+</code></pre>
+<p>选择一条与工程位置相符的命令。自动检查在后台启动一个客户端，核对场景、角色和相机，并把 PNG 和 <code>portrait.json</code> 保存在工程的 <code>logs</code> 目录。截图来自客户端，角色处于实时待机动画中，各次动作可能略有不同。请保留日志在本机。输入文件被改动时，工具会停止并指出文件，避免覆盖本地修改。</p>
+
+</main>
+<footer><div class="other-links"><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild">源码仓库 ↗</a><a href="../classic.html">原主题页 ↗</a><a href="https://github.com/taosaya96/wildFireIssuesBoard/blob/main/issues_board.md">问题看板 ↗</a></div></footer>
+</body>
+</html>

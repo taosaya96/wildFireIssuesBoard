@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>WildFire Rebuild · Local client project</title>
+<meta property="og:title" content="WildFire Rebuild · Local client project">
+<link rel="canonical" href="https://taosaya96.github.io/wildFireIssuesBoard/en.html">
+<meta name="description" content="Explore the WildFire Windows project, native arena and character previews, setup steps and X9 toolchain status.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taosaya96.github.io/wildFireIssuesBoard/en.html">
+<meta property="og:site_name" content="WildFire Rebuild">
+<meta property="og:locale" content="en_US">
+<meta property="og:description" content="Explore the WildFire Windows project, native arena and character previews, setup steps and X9 toolchain status.">
+<meta property="og:image" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/media/portrait.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="docs/mark.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh-CN" href="index.html">
+<link rel="stylesheet" href="docs/site.css">
+<script defer src="docs/site.js"></script>
+<link rel="preload" as="image" href="docs/media/portrait.png">
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top"><img src="docs/mark.svg" alt="" width="42" height="29"> WILDFIRE <span>REBUILD</span></a>
+<nav aria-label="Sections"><a href="#preview">Preview</a><a href="#start">Quick start</a><a href="#scope">Validation</a><a href="#toolchain">Toolchain</a></nav>
+<a class="manual lang" href="index.html" lang="zh-CN" hreflang="zh-CN">简体中文 ⇄</a>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="heading"><div class="wrap hero-body">
+<div class="hero-text">
+<div class="kicker">WILDFIRE &nbsp; / &nbsp; LOCAL CLIENT</div>
+<h1 id="heading">WildFire<br><strong>Local rebuild</strong></h1>
+<p>Turn your own copy of the original client into an editable Windows project. Load scripts, UI and scenes from disk without mounting or repacking BAG files.</p>
+<div class="actions"><a href="#start" class="play">Quick start ↓</a><a class="jump" href="https://github.com/taosaya96/NetEase_WildFire_ReBuild">GitHub <span>↗</span></a></div>
+</div>
+<div class="frame-note"><b></b> Su Luo · In-engine portrait</div>
+</div></section>
+<section class="wrap numbers" aria-label="Project baseline">
+<div><strong>50,051</strong><span>Loose assets</span></div>
+<div><strong>7,446</strong><span>Script modules</span></div>
+<div><strong>20,099</strong><span>WAP interface files</span></div>
+<div><strong>0</strong><span>Mounted BAG files</span></div>
+</section>
+<section class="wrap block" id="preview">
+<div class="kicker">01 &nbsp;/&nbsp; PREVIEW</div>
+<div class="row"><h2>Two local previews</h2><a class="textlink" href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/README.en.md">README ↗</a></div>
+<div class="preview-grid">
+<article><a class="shot" href="docs/media/login.jpg"><img loading="lazy" src="docs/media/login.jpg" alt="Login screen"><span>Full size ↗</span></a>
+<div class="row"><h3>Login screen</h3><code>Start.cmd</code></div><p>Inspect the layout, text and buttons without signing in.</p></article>
+<article><a class="shot" href="docs/media/portrait.png"><img loading="lazy" src="docs/media/portrait.png" alt="Su Luo in the practice arena"><span>Full size ↗</span></a>
+<div class="row"><h3>Su Luo close-up</h3><code>Portrait.cmd</code></div><p>Press P for a close-up, R for the wide shot or Esc to exit. Use Practice.cmd for the standard preview.</p><a class="textlink more" href="docs/portrait.en.html">Portrait setup and controls ↗</a></article>
+</div>
+</section>
+<section class="wrap block setup" id="start">
+<div><div class="kicker">02 &nbsp;/&nbsp; SETUP</div>
+<h2>Quick start</h2>
+<p>Use Windows 10/11 x64, PowerShell 5.1 and a Direct3D 9 graphics environment with at least 5 GiB of free disk space.</p>
+<p>Place your original <code>client/res</code> and matching private <code>WildFire.RestoreKit.zip</code> beside the repository. Provide both locally. The restore tool can download and verify missing runtime dependencies.</p>
+<a class="textlink" href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/README.en.md#quick-start">Read the setup guide ↗</a></div>
+<div class="commands">
+<div class="switch"><button class="active" data-pane="cmd" aria-pressed="true">PowerShell</button><button data-pane="ask" aria-pressed="false">AI prompt</button></div>
+<div class="snippet" id="cmd">
+<p>Run at the repository root. Check each result before continuing.</p>
+<pre>.\Import-Kit.cmd -CheckOnly
+.\Import-Kit.cmd
+.\WildFire.RestoreKit\Restore.cmd -Root "..\client\res" -CheckOnly
+.\WildFire.RestoreKit\Restore.cmd -Root "..\client\res"</pre>
+</div>
+<div class="snippet" id="ask" hidden><p>Send to an assistant with local project access.</p><pre>Use the code repository https://github.com/taosaya96/NetEase_WildFire_ReBuild. Follow AGENTS.md in NetEase_WildFire_ReBuild. Check and import my local kit, restore the standalone project from my client/res, install missing dependencies, preserve my original files and verify both previews one at a time.</pre></div>
+<div class="copybar"><span role="status" id="notice"></span><button id="copy">Copy commands</button></div>
+</div></section>
+<section class="wrap block" id="scope">
+<div class="kicker">03 &nbsp;/&nbsp; VERIFICATION</div>
+<div class="row"><h2>Validation</h2><a class="textlink" href="docs/verification.en.html">Read the results ↗</a></div>
+<div class="scope-line pass"><b>Verified</b><h3>Standalone preview</h3><p>Login layout, scene and character loading, camera movement and reset. Both previews read files directly.</p></div>
+<div class="scope-line"><b>Open</b><h3>Full combat</h3><p>The original client recorded AI damage, purchases and 15 positive hits. The standalone project offers a preview only.</p></div>
+<div class="scope-line"><b>Open</b><h3>Asset coverage</h3><p>The preview matches its baseline. A separate archive audit found 122,838 records with no verified paths.</p></div>
+<div class="scope-line"><b>Open</b><h3>WorldEditor saves</h3><p>Saving and reopening scenes remain unverified. Keep original assets read-only.</p></div>
+</section>
+<section class="wrap block chain" id="toolchain">
+<div class="kicker">04 &nbsp;/&nbsp; X9</div>
+<h2>NetEase X9 toolchain status</h2>
+<p>Three original build and publishing workflows cannot be reproduced with the current inputs. Eight more areas have partial support or still need validation. These are gaps in this project as of 27 December 2026. The list includes BigWorld and Havok dependencies. The standalone preview runs from loose files and requires neither BAG repacking nor WorldEditor.</p>
+<details><summary>Original workflows blocked by missing inputs (3)</summary>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/VERIFICATION.md">X9 client build</a></h3><p>The local client builds on BigWorld 14.4.1. The NetEase X9 C++ branch matching the shipped <code>wf.exe</code> is missing, so the original build cannot be reproduced.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/recover_scripts.py">X9 script compiler</a></h3><p>Recovered scripts compile with standard CPython 2.7. The original <code>.o</code> build process is unavailable. Top-level bytecode lengths differ in 110 modules. Their behavior needs comparison.</p></div>
+<div class="chain-row"><h3><a href="docs/verification.en.html">BAG publishing and indexing</a></h3><p>We checked 144,809 records across 76 archives. The full path index and release process are missing. 122,838 records lack verified paths. Three records failed checksum validation and were preserved raw, including one with an unknown path.</p></div>
+</details>
+<details><summary>Partial implementations and open checks (8)</summary>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/README.md">Asset compilation</a></h3><p>A BigWorld WorldEditor executable is available. The editor failed to start the asset compiler. This build lacks <code>jit_compiler.exe</code> and needs matching conversion rules.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/worldeditor.py">WorldEditor scene editing</a></h3><p>The practice <code>.chunk</code> and <code>.cdata</code> files can be staged separately. Entering edit mode is unconfirmed. Edit a copy, save and reopen it, then compare terrain and entity data.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/actors/overlay.py">Model and rig export</a></h3><p>The preview reads <code>.model</code>, <code>.visual</code> and <code>.primitives</code> to assemble Su Luo and his weapons. Re-export from editable art sources still needs to be reproduced. Check skin weights, attachment points and material bindings.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/scripts/Behavior.py">HKX and behavior graphs</a></h3><p>The desktop preview samples the original HKX for Su Luo’s idle animation. Full Havok Behavior integration is missing. Combat transitions, blending and event timing need comparison.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/scripts/Navigation.py">Navigation and collision</a></h3><p>Static navigation meshes load and arena ray tests pass. Reproduce mesh and collision data generation, then verify obstacle avoidance, path smoothing and collision filters.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/scene/README.md">Shaders and light baking</a></h3><p>The preview adapts existing lightmaps and provides a portrait shader. X9 shader stages cannot be loaded directly as BigWorld FXO files. Material compilation, light baking and rendered output still need comparison.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/scene/particles.py">Particle effects</a></h3><p>The arena preview supports 24 of 29 particle layers. Five layers need support for <code>ModelEffect</code> or blend modes 9 and 10, followed by a visual comparison.</p></div>
+<div class="chain-row"><h3><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/port/desktop/ui/README.md">UI layout and WAP animation</a></h3><p>The client reads UI templates and draws WAP frames. The full path from editable layouts to published assets is missing. Frame timing, per-pixel masks and text effects need further work.</p></div>
+</details>
+</section>
+</main>
+<footer><div class="wrap bar"><a href="#top" class="brand"><img src="docs/mark.svg" alt="" width="39" height="25"> WILDFIRE</a><p>Unofficial research project · Game assets belong to their respective rights holders.</p><a href="index.html">简体中文 ⇄</a></div><div class="other-links"><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild">Source code ↗</a><a href="classic.html">Original artwork page ↗</a><a href="https://github.com/taosaya96/wildFireIssuesBoard/blob/main/issues_board.md">Issue board ↗</a></div></footer>
+</body></html>

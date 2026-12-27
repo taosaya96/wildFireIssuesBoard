@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>验收记录 · WildFire Rebuild</title>
+<meta property="og:title" content="验收记录 · WildFire Rebuild">
+<link rel="canonical" href="https://taosaya96.github.io/wildFireIssuesBoard/docs/verification.html">
+<meta name="description" content="无尽战区本地工程重建。查看登录界面和练习场实机画面、部署方法、验收记录及网易 X9 工具链还原进度。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/verification.html">
+<meta property="og:site_name" content="WildFire Rebuild">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:description" content="无尽战区本地工程重建。查看登录界面和练习场实机画面、部署方法、验收记录及网易 X9 工具链还原进度。">
+<meta property="og:image" content="https://taosaya96.github.io/wildFireIssuesBoard/docs/media/portrait.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="alternate" hreflang="en" href="verification.en.html">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="../index.html"><img src="mark.svg" alt="" width="42" height="29"> WILDFIRE <span>REBUILD</span></a>
+<a class="manual lang" href="verification.en.html" lang="en" hreflang="en">English ⇄</a>
+</div></header>
+<main class="wrap document">
+<a class="textlink" href="../index.html">← 回到项目首页</a>
+<h1>验收记录</h1>
+<p>2026-12-27，Windows x64。本次分开核验独立预览工程、原版客户端的隔离测试副本和原项目本地服务端。仓库不包含测试账号、数据库、原版包、运行日志或私有差异包。</p>
+<h2>独立预览工程</h2>
+<ul>
+<li>按<a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/WildFire.RestoreKit/data/inputs.json">恢复清单</a>逐一比较 50,063 个文件的大小和 SHA-256，差异为 0。其中 50,051 份为松散资源。初次部署读取 26 个原版包里的 36,477 条记录。</li>
+<li><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/WildFire.RestoreKit/data/verification.json">启动报告</a>的登录与练习场均为 <code>passed=true</code>、<code>loose=true</code> 和 <code>mountedBag=false</code>。本次实机预览复验记录到 60 个导入、3 条射线命中、角色与相机验证通过，进程退出码 0。</li>
+<li>运行时未接入完整战斗流程。WorldEditor 保存并重开场景尚未验证。</li>
+</ul>
+<h2>原版资源覆盖</h2>
+<p>另外从头核对了 76 个原始 BAG 文件的 SHA-256，以及此前导出的 144,809 条记录对应文件的大小和摘要。与已有清单的差异为 0。此核对只说明文件与保存时一致。</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>已有导出的去向</th>
+<th style="text-align:right">已确认路径</th>
+<th style="text-align:right">未确认路径</th>
+<th style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命名松散资源</td>
+<td style="text-align:right">21,969</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">21,969</td>
+</tr>
+<tr>
+<td>以编号保留的内容</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">122,837</td>
+<td style="text-align:right">122,837</td>
+</tr>
+<tr>
+<td>校验失败后保留的原始记录</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">21,971</td>
+<td style="text-align:right">122,838</td>
+<td style="text-align:right">144,809</td>
+</tr>
+</tbody>
+</table></div>
+<p>未确认路径中含 76 条零键空记录。<code>gui/gamma/common/bg/tips_bg.wap</code> 与缺失的 <code>gui/gamma/system/battle/multikill/tips_bg.wap</code> 只有文件名相同，未拿前者替代后者。独立工程的文件数还包括本地适配和生成的文件，不能与全包索引条数相减来推算丢失文件数。</p>
+<h2>战斗验收</h2>
+<p>两次实测都使用原版客户端的隔离副本、独立本地服务和测试存档。退出后已还原五项配置，原账号库摘要保持不变。以下结果只适用于这套环境。</p>
+<ul>
+<li><strong>第一局</strong>　画面确认练习场、对手和 HUD 已显示。服务器记录了普攻请求，以及 12 次 AI 命中导致的玩家掉血。F2 面板购买装备 82005 和 82009 后，生命上限从 1,213 升到 1,433，再到 1,763。</li>
+<li><strong>第二局</strong>　服务端收到了 16 条技能请求，能标注为 Q、E、R 和鼠标左键的分别有 1、2、2、4 条，另 7 条未归类。记录只能确认请求到服，无法判断按键操作者。AI 造成了 6 次玩家掉血。</li>
+<li><strong>两端逐笔核对</strong>　第二局的 16 条命中记录中，15 条造成正伤害，1 条为零。每次扣血都与当次记录的伤害相符，15 笔正伤害的增量和累计值也与客户端 <code>practice dmg accum</code> 完全一致，合计 <strong>1,409 点</strong>。数据来自客户端上报，不能证明服务端独立计算伤害正确。截图未覆盖最终累计值。</li>
+</ul>
+<p>还需在同一场实测中核实装备撤销、天赋和增益效果、重置与切换双方角色后的状态清理及继续战斗。</p>
+<div class="table-box"><table>
+<thead>
+<tr>
+<th>原项目命令或检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python -B -m unittest discover -s wfsrv/legacy/tools/mercury_fake/hub/tests -p &quot;test_practice_*.py&quot; -q</code></td>
+<td>引入原项目既有回归样本后重跑，1,016 项全部通过</td>
+</tr>
+<tr>
+<td><code>python -B -u autodev/run_checks.py</code></td>
+<td>补齐隔离环境中的既有协议清单和测试库后重跑，109/109 项通过。单跑 <code>--cellcombat</code> 仍返回 <code>PARTIAL</code>，回归同时核对了 12 项分发条件及 <code>--source-actions</code> 的实际回执</td>
+</tr>
+<tr>
+<td><code>practice_combat_probe.py</code></td>
+<td>18/18 PASS，协议夹具</td>
+</tr>
+<tr>
+<td><code>practice_probe.py</code> 基础、<code>--hit</code>、<code>--talent</code></td>
+<td>返回 0，后两项 <code>seen=[]</code>，未观测到足以证明业务效果的回包</td>
+</tr>
+<tr>
+<td><code>--evolution</code>、<code>--source-actions</code>、<code>--lifecycle-congested</code></td>
+<td>返回 0。演化操作 12 项通过，独立的动作检查记录防御 37 → 77 → 37、购买和撤销回执</td>
+</tr>
+<tr>
+<td><code>--full</code>、<code>--equip-hit</code></td>
+<td>均为 <code>PRACTICE PARTIAL</code>，退出码 1。分别缺少逐接口效果断言和权威装备伤害前后对照</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些命令需要原项目的研究材料、服务端和独立测试环境。当前代码仓库仅包含客户端工程工具。完整战斗尚未验收通过。</p>
+<h2>在本地复核</h2>
+<p>以下脚本只读本机输入，使用 Python 3.11 或更高版本，不会启动游戏。路径为示例。两项检查都需要仓库外的原始材料。请保留原始日志和账号信息在本机。</p>
+<pre><code class="language-powershell">python -B tools/check_exports.py &quot;..\client\res&quot; &quot;..\worldeditor&quot;
+python -B tools/check_practice.py &quot;..\practice-run&quot;
+</code></pre>
+<ul>
+<li><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/tools/check_exports.py">check_exports.py</a> 核对原包和已有导出目录里的 <code>unpack-manifests</code> 与 <code>res</code>。结果反映文件与已有清单的一致性，无法从未知记录找回原名。</li>
+<li><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild/blob/main/tools/check_practice.py">check_practice.py</a> 比较同一局、同一攻击者与目标的 <code>server.log</code> 和 <code>client.after.log</code>。如果客户端日志是追加写入的，加上 <code>--client-before &quot;..\practice-run\client.before.log&quot;</code>，仅在旧日志与前缀完全相同时剔除旧内容。</li>
+</ul>
+
+</main>
+<footer><div class="other-links"><a href="https://github.com/taosaya96/NetEase_WildFire_ReBuild">源码仓库 ↗</a><a href="../classic.html">原主题页 ↗</a><a href="https://github.com/taosaya96/wildFireIssuesBoard/blob/main/issues_board.md">问题看板 ↗</a></div></footer>
+</body>
+</html>
